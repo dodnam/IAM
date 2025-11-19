@@ -13,8 +13,8 @@ FLUSH PRIVILEGES;
 
 USE `iam`;
 
-DROP TABLE IF EXISTS `t_user`;
-CREATE TABLE IF NOT EXISTS `t_user` (
+DROP TABLE IF EXISTS `user`;
+CREATE TABLE IF NOT EXISTS `user` (
     `uid` CHAR(32) NOT NULL COMMENT 'uid',
     `username` VARCHAR(150) NOT NULL COMMENT '사용자 아이디',
     `password` VARCHAR(150) NOT NULL COMMENT '비밀번호',
