@@ -1,0 +1,170 @@
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.yaml:snakeyaml:2.2'
+    }
+}
+
+apply plugin: 'java'
+apply plugin: 'org.springframework.boot'
+apply plugin: 'io.spring.dependency-management'
+apply plugin: 'nu.studer.jooq'
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-jooq'
+    jooqGenerator 'org.jooq:jooq'
+//    jooqGenerator 'org.jooq:jooq-meta'
+    jooqGenerator 'org.jooq:jooq-codegen'
+    jooqGenerator 'org.mariadb.jdbc:mariadb-java-client'
+}
+
+import org.yaml.snakeyaml.Yaml
+//import nu.studer.gradle.jooq.JooqEdition
+//import org.jooq.meta.jaxb.Logging
+
+static def readYaml(file) {
+    Yaml yaml = new Yaml()
+    def actualFile = (file instanceof File) ? file : new File(file)
+
+    if (!actualFile.exists()) {
+        throw new GradleException("File ${actualFile.path} does not exist.")
+    }
+
+    def input = actualFile.text
+    return yaml.load(input)
+}
+
+// DB 설정 가져오기 (환경변수 우선, 없으면 YAML 파일)
+def getDbConfig() {
+    // 1. 환경변수에서 먼저 확인 (Docker 빌드 시)
+    def envDbUrl = System.getenv('DB_URL')
+    def envDbUser = System.getenv('DB_USERNAME')
+    def envDbPassword = System.getenv('DB_PASSWORD')
+    def envDbSchema = System.getenv('DB_SCHEMA')
+
+    if (envDbUrl && envDbUser && envDbPassword && envDbSchema) {
+        println "Using environment variables for JOOQ configuration"
+        return [
+                driver: 'org.mariadb.jdbc.Driver',
+                url: envDbUrl,
+                username: envDbUser,
+                password: envDbPassword,
+                schema: envDbSchema
+        ]
+    }
+
+    // 2. YAML 파일에서 확인 (로컬 빌드 또는 Docker 빌드 시)
+    println "Using YAML files for JOOQ configuration"
+
+    def activeProfile = project.hasProperty('profile') ? project['profile'] : 'dev'
+
+    // application.yml 파일 찾기 (여러 경로 시도)
+    def appYamlPaths = [
+            "src/main/resources/application.yml",  // 로컬 빌드 시
+            "application.yml"                      // Docker 빌드 시 (루트에 복사된 파일)
+    ]
+
+    File appYamlFile = null
+    for (String path : appYamlPaths) {
+        File file = new File(path)
+        if (file.exists()) {
+            appYamlFile = file
+            println "Found application.yml at: ${path}"
+            break
+        }
+    }
+
+    if (appYamlFile && appYamlFile.exists()) {
+        def springConfig = readYaml(appYamlFile)
+        if (springConfig['spring']?['profiles']?['active']) {
+            activeProfile = springConfig['spring']['profiles']['active']
+        }
+    }
+
+    // 프로파일별 설정 파일 찾기
+    def profileYamlPaths = [
+            "src/main/resources/application-${activeProfile}.yml",  // 로컬 빌드 시
+            "application-${activeProfile}.yml"                      // Docker 빌드 시 (루트에 복사된 파일)
+    ]
+
+    File appProfileYamlFile = null
+    for (String path : profileYamlPaths) {
+        File file = new File(path)
+        if (file.exists()) {
+            appProfileYamlFile = file
+            println "Found profile config at: ${path}"
+            break
+        }
+    }
+
+    // 프로파일별 파일이 없으면 기본 파일 사용
+    if (!appProfileYamlFile) {
+        appProfileYamlFile = appYamlFile
+        println "Using base application.yml for profile: ${activeProfile}"
+    }
+
+    if (!appProfileYamlFile || !appProfileYamlFile.exists()) {
+        throw new GradleException("No configuration found for JOOQ. Please check application.yml files or set environment variables.")
+    }
+
+    def yamlContent = readYaml(appProfileYamlFile)
+    return [
+            driver: yamlContent['spring']['datasource']['driver-class-name'],
+            url: yamlContent['spring']['datasource']['url'],
+            username: yamlContent['spring']['datasource']['username'],
+            password: yamlContent['spring']['datasource']['password'],
+            schema: yamlContent['spring']['datasource']['base-schema']
+    ]
+}
+
+def dbConfig = getDbConfig()
+
+println "Active profile: ${project.hasProperty('profile') ? project['profile'] : 'dev'}"
+println "Database Driver: ${dbConfig.driver}"
+println "Database URL: ${dbConfig.url}"
+println "Database Schema: ${dbConfig.schema}"
+
+
+jooq {
+    version = '3.19.8'
+//	edition = JooqEdition.OSS
+
+    configurations {
+        main {
+            generateSchemaSourceOnCompilation = true
+
+            generationTool {
+//				logging = Logging.WARN
+                jdbc {
+                    driver = dbConfig.driver
+                    url = dbConfig.url
+                    user = dbConfig.username
+                    password = dbConfig.password
+                }
+                generator {
+                    name = 'org.jooq.codegen.DefaultGenerator'
+                    strategy.name = 'org.jooq.codegen.DefaultGeneratorStrategy'
+
+                    database {
+                        name = 'org.jooq.meta.mariadb.MariaDBDatabase'
+                        inputSchema = dbConfig.schema
+                    }
+
+                    generate {
+                        deprecated = false
+                        records = true
+                        fluentSetters = true
+                    }
+
+                    target {
+                        packageName = 'kr.rsss.parking.iam.jooq.generated'
+                        directory = 'build/generated/sources/jooq'
+                        encoding = 'UTF-8'
+                    }
+                }
+            }
+        }
+    }
+}
