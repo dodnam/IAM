@@ -1,0 +1,51 @@
+server:
+  port: 1875
+  shutdown: graceful
+
+app:
+  name: IAM
+
+spring:
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://127.0.0.1:3306/iam?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&autoReconnectForPools=true
+    username: iam_agent
+    password: iam_certi
+    hikari:
+      maximum-pool-size: 100
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jpa:
+    hibernate:
+      ddl-auto: none
+  jooq:
+    sql-dialect: mariadb
+  main:
+    allow-bean-definition-overriding: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    groups:
+      enabled: true
+  swagger-ui:
+    path: /docs
+    enabled: true
+    tagsSorter: alpha
+    operationsSorter: alpha
+    display-request-duration: true
+    doc-expansion: none
+    syntax-highlight:
+      activated: true
+      theme: nord
+  cache:
+    disabled: true
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+  override-with-generic-response: false
+  model-and-view-allowed: true
+
+logging:
+  level:
+    org.springframework.security: DEBUG
