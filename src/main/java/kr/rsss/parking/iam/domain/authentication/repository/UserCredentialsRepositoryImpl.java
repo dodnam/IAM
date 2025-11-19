@@ -1,5 +1,6 @@
 package kr.rsss.parking.iam.domain.authentication.repository;
 
+import kr.rsss.parking.iam.domain.authentication.model.UserCredentials;
 import kr.rsss.parking.iam.jooq.generated.iam.tables.User;
 import lombok.RequiredArgsConstructor;
 import org.jooq.DSLContext;
@@ -13,4 +14,8 @@ public class UserCredentialsRepositoryImpl implements UserCredentialsRepository 
     private final DSLContext dsl;
 
 
+    @Override
+    public UserCredentials findUserCredentialsById(String id) {
+        return null;
+    }
 }
