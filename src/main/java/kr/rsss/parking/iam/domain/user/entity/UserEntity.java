@@ -18,7 +18,7 @@ public class UserEntity {
 
     @NonNull
     @Schema(description = "식별자")
-    private String uid;
+    private String id;
 
     @Schema(description = "사용자 아이디")
     private String username;

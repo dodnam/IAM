@@ -1,17 +1,24 @@
 package kr.rsss.parking.iam.domain.authentication.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import kr.rsss.parking.iam.domain.authentication.dto.LoginRequest;
-import kr.rsss.parking.iam.domain.authentication.dto.TokenResponse;
+import kr.rsss.parking.iam.domain.authentication.demand.LoginRequest;
+import kr.rsss.parking.iam.domain.authentication.demand.TokenResponse;
+import kr.rsss.parking.iam.domain.authentication.model.UserAccessEntity;
 import kr.rsss.parking.iam.domain.authentication.model.UserCredentials;
 import kr.rsss.parking.iam.domain.authentication.service.AuthenticationService;
 import kr.rsss.parking.iam.domain.authentication.service.TokenService;
+import kr.rsss.parking.iam.domain.global.commons.U;
 import kr.rsss.parking.iam.domain.global.domain.security.Principal;
 import kr.rsss.parking.iam.domain.global.result.EndResults;
 import kr.rsss.parking.iam.domain.global.result.ResultPayload;
 import kr.rsss.parking.iam.domain.global.result.exception.ResultException;
+import kr.rsss.parking.iam.domain.global.utils.JwtUtils;
 import kr.rsss.parking.iam.domain.user.demand.PasswordChangeDemand;
+import kr.rsss.parking.iam.domain.user.entity.UserEntity;
 import kr.rsss.parking.iam.domain.user.repository.UserRepository;
+import kr.rsss.parking.iam.domain.user.service.UserService;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -26,43 +33,48 @@ import org.springframework.web.bind.annotation.*;
 public class AuthenticationController {
 
     private final AuthenticationManager authenticationManager;
-    private final TokenService tokenService;
-    private final UserRepository userRepository;
+    private final UserService userService;
     private final AuthenticationService authenticationService;
 
     @PostMapping("/login")
-    public ResultPayload<TokenResponse> login(@RequestBody LoginRequest req) {
-        var userEntity = userRepository.findByUsername(req.getUsername())
-                .orElseThrow(() -> new ResultException(EndResults.NOT_FOUND_USER));
+    public ResultPayload<TokenResponse> login(@NonNull HttpServletRequest request, @RequestBody LoginRequest req) {
+        // 비밀번호 불일치 횟수 확인
+        UserCredentials credentials = authenticationService.findUserCredentialsByUsername(req.getUsername());
 
-        UsernamePasswordAuthenticationToken authToken =
-                new UsernamePasswordAuthenticationToken(req.getUsername(), req.getPassword());
+        if (authenticationService.isMismatchingCountExceeded(credentials)) {
+            return new ResultPayload<>(EndResults.PASSWORD_MISMATCHING_COUNT_EXCEEDED);
+        }
+
+        UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(req.getUsername(), req.getPassword());
 
         Authentication authentication = authenticationManager.authenticate(authToken);
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        TokenResponse accessToken = tokenService.createToken(authentication.getName(),
-                authentication.getAuthorities().toString(), userEntity.getUid());
+        String token = JwtUtils.createAccessToken(authentication.getName(), authentication.getAuthorities().toString());
 
-        return ResultPayload.ok(accessToken);
+        UserAccessEntity userAccess = authenticationService.buildAndSaveAuthorization(credentials, token, U.getClientIp(request));
+
+        return ResultPayload.ok(new TokenResponse(authentication.getName(),
+                                                    userAccess.getUsername(),
+                                                    token));
     }
 
     // logout
-    // logout은 필요없을 것 같은데... password 변경하는김에 같이 만들자
+    @PostMapping("/logout")
+    public void logout() {
+        // 이 유저 맞니? 로그아웃 진행
+        // 토큰 무효화
+
+    }
 
 
     @PostMapping("/password")
     public ResultPayload<?> changePassword(Principal securityPrincipal,
                                            @RequestHeader("Authorization") String token,
                                            @RequestBody @Valid PasswordChangeDemand demand) {
-        UserCredentials credentials = authenticationService.findUserCredentialsByUserId(securityPrincipal.getId());
-//        userService.changePassword(credentials, demand.getUsername(), demand);
-
-//        if (credentials.getUserId().equals(userId)) {
-//            authenticationService.logout(token.replace("Bearer ", ""));
-//        } else {
-//            authenticationService.logout(userId);
-//        }
+        UserCredentials credentials = authenticationService.findUserCredentialsByUserId(securityPrincipal.getUserId());
+        userService.changePassword(credentials, demand);
+        // 토큰 무효화
 
 
         return ResultPayload.ok();

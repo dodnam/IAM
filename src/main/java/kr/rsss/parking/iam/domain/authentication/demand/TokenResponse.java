@@ -1,4 +1,4 @@
-package kr.rsss.parking.iam.domain.authentication.dto;
+package kr.rsss.parking.iam.domain.authentication.demand;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,5 +1,13 @@
 package kr.rsss.parking.iam.domain.user.service;
 
+import kr.rsss.parking.iam.domain.authentication.model.UserCredentials;
+import kr.rsss.parking.iam.domain.authentication.repository.UserCredentialsRepository;
+import kr.rsss.parking.iam.domain.global.domain.utils.Password;
+import kr.rsss.parking.iam.domain.global.repository.utils.ColumnCrypto;
+import kr.rsss.parking.iam.domain.global.result.EndResults;
+import kr.rsss.parking.iam.domain.global.result.exception.ResultException;
+import kr.rsss.parking.iam.domain.user.demand.PasswordChangeDemand;
+import kr.rsss.parking.iam.domain.user.entity.UserEntity;
 import kr.rsss.parking.iam.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -10,17 +18,21 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class UserService implements UserDetailsService {
+    private final ColumnCrypto cc;
 
+    private final UserValidator userValidator;
     private final UserRepository userRepository;
+    private final UserCredentialsRepository userCredentialsRepository;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        var userEntity = userRepository.findByUsername(username)
+        var userEntity = userRepository.findByUserId(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 
         return new User(
@@ -28,5 +40,24 @@ public class UserService implements UserDetailsService {
                 userEntity.getPassword(),
                 Collections.emptyList()
         );
+    }
+
+    public void changePassword(UserCredentials credentials, PasswordChangeDemand demand) {
+        userValidator.validateMyPassword(demand.getUsername(), demand.getPasswordNow(), credentials);
+
+        if (!demand.getPasswordNew().equals(demand.getPasswordNewConfirm())) {
+            throw new ResultException(EndResults.PASSWORD_CONFIRM_MISMATCHED);
+        }
+
+        changePasswordInternal(demand, credentials);
+    }
+
+    private void changePasswordInternal(PasswordChangeDemand demand, UserCredentials credentials) {
+        Password password = Password.of(demand.getPasswordNew(), cc.getKey());
+        userCredentialsRepository.changePassword(demand.getUsername(), password, credentials);
+    }
+
+    public Optional<UserEntity> findUserByUserId(Integer userId) {
+        return userRepository.findUserByUserId(userId);
     }
 }

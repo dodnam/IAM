@@ -17,8 +17,17 @@ public class UserRepositoryImpl implements UserRepository {
     private final DSLContext dsl;
 
     @Override
-    public Optional<UserEntity> findByUsername(String username) {
+    public Optional<UserEntity> findByUserId(String username) {
         Condition condition = u.USERNAME.eq(username);
+        return dsl
+                .selectFrom(u)
+                .where(condition)
+                .fetchOptionalInto(UserEntity.class);
+    }
+
+    @Override
+    public Optional<UserEntity> findUserByUserId(Integer userId) {
+        Condition condition = u.USER_ID.eq(userId);
         return dsl
                 .selectFrom(u)
                 .where(condition)

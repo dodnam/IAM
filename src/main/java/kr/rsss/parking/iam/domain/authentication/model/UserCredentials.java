@@ -22,16 +22,13 @@ public class UserCredentials extends ChangeAwareEntity implements PasswordMismat
     public static final String UID_PREFIX = "cdt";
 
     @NonNull
-    private final String uid;
+    private final String id;
 
     @NonNull
     private final Integer userId;
 
     @NonNull
-    private final String id;
-
-    @NonNull
-    private final String userName;
+    private final String username;
 
     @NonNull
     private final String password;

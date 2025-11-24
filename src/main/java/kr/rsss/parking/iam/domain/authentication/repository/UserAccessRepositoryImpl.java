@@ -1,0 +1,28 @@
+package kr.rsss.parking.iam.domain.authentication.repository;
+
+import kr.rsss.parking.iam.domain.authentication.model.UserAccessEntity;
+import kr.rsss.parking.iam.jooq.generated.iam.tables.UserAccess;
+import kr.rsss.parking.iam.jooq.generated.iam.tables.User;
+import lombok.RequiredArgsConstructor;
+import org.jooq.DSLContext;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@RequiredArgsConstructor
+public class UserAccessRepositoryImpl implements UserAccessRepository {
+    private static final UserAccess ua = UserAccess.USER_ACCESS;
+    private static final User u = User.USER;
+
+    private final DSLContext dsl;
+    public void saveUserAccess(UserAccessEntity userAccess) {
+        dsl.newRecord(ua)
+                .setAccessToken(userAccess.getAccessToken())
+                .setUserId(userAccess.getUserId())
+                .setUserIp(userAccess.getUserIp())
+                .setClientId(userAccess.getClientId())
+                .setAccessIssuedAt(userAccess.getAccessIssuedAt())
+                .setAccessExpiredAt(userAccess.getAccessExpiredAt())
+                .store();
+    }
+
+}

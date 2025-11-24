@@ -1,6 +1,6 @@
 package kr.rsss.parking.iam.domain.authentication.service;
 
-import kr.rsss.parking.iam.domain.authentication.dto.TokenResponse;
+import kr.rsss.parking.iam.domain.authentication.demand.TokenResponse;
 import kr.rsss.parking.iam.domain.global.utils.JwtUtils;
 import org.springframework.stereotype.Service;
 

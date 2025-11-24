@@ -2,15 +2,12 @@ package kr.rsss.parking.iam.domain.global.utils.tag;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import kr.rsss.parking.iam.domain.global.commons.U;
-import kr.rsss.parking.iam.domain.global.result.EndResults;
-import kr.rsss.parking.iam.domain.global.result.exception.ResultException;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
-import java.security.Principal;
 import java.time.LocalDateTime;
 
 @Builder
@@ -20,11 +17,11 @@ import java.time.LocalDateTime;
 public class ActionTag {
 
     @Schema(description = "작업자 식별자", example = "usr-20250109142918-kwe89w3fawa8f")
-    private final String uid;
+    private final String id;
 
     @NonNull
     @Schema(description = "식별자", example = "1")
-    private final Integer id;
+    private final Integer userId;
 
     @Nullable
     @Schema(description = "작업자", example = "홍길동")
@@ -48,7 +45,7 @@ public class ActionTag {
 //    }
 
     public static ActionTag createActionTag(LocalDateTime now) {
-        return ActionTag.builder().id(0).acted(now).build();
+        return ActionTag.builder().userId(0).acted(now).build();
     }
 }
 
