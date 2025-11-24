@@ -35,6 +35,18 @@ public class UserCredentialsRepositoryImpl implements UserCredentialsRepository 
     }
 
     @Override
+    public UserCredentials findUserCredentialsByUsername(String username) {
+        return dsl.select()
+                .from(u)
+                .where((u.USERNAME.eq(username))
+                        .and(u.REMOVED.ne(U.TRUE)))
+                .fetchOptional()
+                .map(this::toUserCredentials)
+                .orElse(null);
+    }
+
+
+    @Override
     public void changePassword(String username, Password password, UserCredentials credentials) {
         LocalDateTime now = LocalDateTime.now();
 

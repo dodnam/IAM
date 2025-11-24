@@ -106,7 +106,7 @@ public class DataUpdater {
         }
         if (modification != null) {
             sql = sql
-                    .set(field(MODIFIER_ID, SQLDataType.INTEGER), modification.getId())
+                    .set(field(MODIFIER_ID, SQLDataType.VARCHAR(150)), modification.getId())
                     .set(field(MODIFIED, SQLDataType.LOCALDATETIME), modification.getActed());
         }
         if (sql instanceof UpdateSetMoreStep<?> updater) {
