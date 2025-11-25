@@ -1,11 +1,14 @@
 package kr.rsss.parking.iam.domain.authentication.repository;
 
 import kr.rsss.parking.iam.domain.authentication.model.UserAccessEntity;
+import kr.rsss.parking.iam.domain.global.commons.U;
 import kr.rsss.parking.iam.jooq.generated.iam.tables.UserAccess;
 import kr.rsss.parking.iam.jooq.generated.iam.tables.User;
 import lombok.RequiredArgsConstructor;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
+
+import java.time.LocalDateTime;
 
 @Repository
 @RequiredArgsConstructor
@@ -23,6 +26,15 @@ public class UserAccessRepositoryImpl implements UserAccessRepository {
                 .setAccessIssuedAt(userAccess.getAccessIssuedAt())
                 .setAccessExpiredAt(userAccess.getAccessExpiredAt())
                 .store();
+    }
+
+    @Override
+    public void logout(String token) {
+        dsl.update(ua)
+                .set(ua.ACCESS_EXPIRED_AT, LocalDateTime.now())
+                .set(ua.REVOKED, U.TRUE)
+                .where(ua.ACCESS_TOKEN.eq(token))
+                .execute();
     }
 
 }

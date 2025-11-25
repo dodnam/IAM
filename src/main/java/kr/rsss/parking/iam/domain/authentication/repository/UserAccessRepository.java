@@ -6,4 +6,6 @@ import kr.rsss.parking.iam.jooq.generated.iam.tables.UserAccess;
 
 public interface UserAccessRepository {
     void saveUserAccess(UserAccessEntity userAccess);
+
+    void logout(String token);
 }

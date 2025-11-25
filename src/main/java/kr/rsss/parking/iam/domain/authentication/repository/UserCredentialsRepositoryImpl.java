@@ -21,7 +21,6 @@ public class UserCredentialsRepositoryImpl implements UserCredentialsRepository 
 
     private static final User u = User.USER;
     private final DSLContext dsl;
-    private final ColumnCrypto cc;
 
     @Override
     public UserCredentials findUserCredentialsByUserId(Integer userId) {
@@ -74,9 +73,9 @@ public class UserCredentialsRepositoryImpl implements UserCredentialsRepository 
                 .build();
 
         DataUpdater.of(credentials, dsl, u)
-                .set("mismatchingCount", sql -> sql.set(
+                .set("passwordFailedAttempts", sql -> sql.set(
                         u.PASSWORD_FAILED_ATTEMPTS, credentials.getMismatchingCount()))
-                .set("lastChange", sql -> sql.set(
+                .set("passwordChangedAt", sql -> sql.set(
                         u.PASSWORD_CHANGED_AT, credentials.getLastChanged()))
                 .where(u.USER_ID.eq(credentials.getUserId()))
                 .update(modification);

@@ -59,12 +59,10 @@ public class AuthenticationController {
                                                     token));
     }
 
-    // logout
     @PostMapping("/logout")
-    public void logout() {
-        // 이 유저 맞니? 로그아웃 진행
-        // 토큰 무효화
-
+    public ResultPayload<Object> logout(@RequestHeader("Authorization") String token) {
+        authenticationService.logout(token.replace("Bearer ", ""));
+        return ResultPayload.ok();
     }
 
 
@@ -74,8 +72,8 @@ public class AuthenticationController {
                                            @RequestBody @Valid PasswordChangeDemand demand) {
         UserCredentials credentials = authenticationService.findUserCredentialsByUserId(securityPrincipal.getUserId());
         userService.changePassword(credentials, demand);
-        // 토큰 무효화
 
+        authenticationService.logout(token.replace("Bearer ", ""));
 
         return ResultPayload.ok();
     }

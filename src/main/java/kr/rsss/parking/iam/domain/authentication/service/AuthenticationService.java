@@ -10,6 +10,7 @@ import kr.rsss.parking.iam.domain.global.domain.utils.TokenGenerator;
 import kr.rsss.parking.iam.domain.global.result.EndResults;
 import kr.rsss.parking.iam.domain.global.result.exception.ResultException;
 import kr.rsss.parking.iam.domain.global.service.utils.SharedCache;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -90,5 +91,9 @@ public class AuthenticationService {
         userAccessRepository.saveUserAccess(authorization);
 
         return authorization;
+    }
+
+    public void logout(@NonNull String token) {
+        userAccessRepository.logout(token);
     }
 }
