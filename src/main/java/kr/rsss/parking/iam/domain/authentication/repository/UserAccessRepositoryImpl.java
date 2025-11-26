@@ -33,6 +33,7 @@ public class UserAccessRepositoryImpl implements UserAccessRepository {
         dsl.update(ua)
                 .set(ua.ACCESS_EXPIRED_AT, LocalDateTime.now())
                 .set(ua.REVOKED, U.TRUE)
+                .set(ua.MODIFIED, LocalDateTime.now())
                 .where(ua.ACCESS_TOKEN.eq(token))
                 .execute();
     }

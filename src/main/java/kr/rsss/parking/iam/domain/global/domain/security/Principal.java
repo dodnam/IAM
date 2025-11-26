@@ -61,7 +61,7 @@ public class Principal implements UserDetails {
     }
 
     public ActionTag toActionTag(LocalDateTime acted) {
-        return ActionTag.builder().uid(uid).id(userId).name(name).acted(acted).build();
+        return ActionTag.builder().id(id).name(name).acted(acted).build();
     }
 
     public ActionTag toActionTag() {

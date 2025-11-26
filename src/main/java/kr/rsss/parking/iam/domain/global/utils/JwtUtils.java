@@ -9,7 +9,7 @@ import java.util.Date;
 
 public class JwtUtils {
     private static final String SECRET = "eDSoGtHWmf6RJWnmgZ8UJuPrI0LdI87BPCAQPCsTvIE="; // TODO 환경변수로 이동
-    private static final long ACCESS_TOKEN_EXPIRE = 1000L * 60 * 60; // 30분
+    private static final long ACCESS_TOKEN_EXPIRE = 1000L * 60 * 60 * 24; // 24시간
     private static final long REFRESH_TOKEN_EXPIRE = 1000L * 60 * 60 * 24 * 14; // 14일
 
     private static final Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
