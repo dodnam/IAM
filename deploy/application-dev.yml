@@ -49,3 +49,9 @@ springdoc:
 logging:
   level:
     org.springframework.security: DEBUG
+
+jwt:
+  secret-key: "eDSoGtHWmf6RJWnmgZ8UJuPrI0LdI87BPCAQPCsTvIE="
+  validity:
+    access-token: 86400000 # 1000 * 60 * 60 * 24 # 1일
+    refresh-token: 604800000 # 1000 * 60 * 60 * 24 * 7 # 7일
