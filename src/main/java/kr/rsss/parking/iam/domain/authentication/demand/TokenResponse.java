@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TokenResponse {
-    private String uid;
+    private Integer userId;
     private String username;
     private String accessToken;   // JWT Access Token
 }

@@ -2,9 +2,9 @@ package kr.rsss.parking.iam.domain.global.domain.security;
 
 public interface PasswordMismatchingCountable {
 
-    int getMismatchingCount();
+    int getPasswordFailedAttempts();
 
     default boolean isMismatchingCountExceeded(int maxMismatchingCount) {
-        return getMismatchingCount() >= maxMismatchingCount;
+        return getPasswordFailedAttempts() >= maxMismatchingCount;
     }
 }

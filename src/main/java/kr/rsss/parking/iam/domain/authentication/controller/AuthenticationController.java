@@ -51,7 +51,7 @@ public class AuthenticationController {
 
         UserAccessEntity userAccess = authenticationService.buildAndSaveAuthorization(credentials, token, U.getClientIp(request));
 
-        return ResultPayload.ok(new TokenResponse(authentication.getName(),
+        return ResultPayload.ok(new TokenResponse(userAccess.getUserId(),
                                                     userAccess.getUsername(),
                                                     token));
     }

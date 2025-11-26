@@ -83,6 +83,7 @@ public class AuthenticationService {
         UserAccessEntity authorization = UserAccessEntity.builder()
                 .accessToken(accessToken)
                 .userId(credentials.getUserId())
+                .username(credentials.getUsername())
                 .userIp(userIp)
                 .accessIssuedAt(now)
                 .accessExpiredAt(now.plusDays(1)) // TODO : 만료시간 설정?

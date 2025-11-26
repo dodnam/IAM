@@ -3,7 +3,6 @@ package kr.rsss.parking.iam.domain.authentication.repository;
 import kr.rsss.parking.iam.domain.authentication.model.UserCredentials;
 import kr.rsss.parking.iam.domain.global.commons.U;
 import kr.rsss.parking.iam.domain.global.domain.utils.Password;
-import kr.rsss.parking.iam.domain.global.repository.utils.ColumnCrypto;
 import kr.rsss.parking.iam.domain.global.repository.utils.DataUpdater;
 import kr.rsss.parking.iam.domain.global.utils.tag.ActionTag;
 import kr.rsss.parking.iam.jooq.generated.iam.tables.User;
@@ -64,31 +63,22 @@ public class UserCredentialsRepositoryImpl implements UserCredentialsRepository 
         if (credentials.isUnchanged()) {
             return;
         }
-
-        LocalDateTime now = LocalDateTime.now();
-        ActionTag modification = ActionTag.builder()
-                .id(credentials.getId())
-                .userId(credentials.getUserId())
-                .acted(now)
-                .build();
-
-        DataUpdater.of(credentials, dsl, u)
-                .set("passwordFailedAttempts", sql -> sql.set(
-                        u.PASSWORD_FAILED_ATTEMPTS, credentials.getMismatchingCount()))
-                .set("passwordChangedAt", sql -> sql.set(
-                        u.PASSWORD_CHANGED_AT, credentials.getLastChanged()))
-                .where(u.USER_ID.eq(credentials.getUserId()))
-                .update(modification);
+        dsl.update(u)
+                .set(u.PASSWORD_FAILED_ATTEMPTS, credentials.getPasswordFailedAttempts())
+                .set(u.PASSWORD_CHANGED_AT, credentials.getPasswordChangedAt())
+                .where(u.USERNAME.eq(credentials.getUsername()))
+                .execute();
     }
 
     private UserCredentials toUserCredentials(@NonNull final Record record) {
         return UserCredentials.builder()
                 .id(record.get(u.ID))
+                .userId(record.get(u.USER_ID))
                 .username(record.get(u.USERNAME))
                 .password(record.get(u.PASSWORD))
                 .salt(record.get(u.SALT))
-                .mismatchingCount(record.get(u.PASSWORD_FAILED_ATTEMPTS))
-                .lastChanged(record.get(u.PASSWORD_CHANGED_AT))
+                .passwordFailedAttempts(record.get(u.PASSWORD_FAILED_ATTEMPTS))
+                .passwordChangedAt(record.get(u.PASSWORD_CHANGED_AT))
                 .modified(record.get(u.MODIFIED))
                 .build();
     }

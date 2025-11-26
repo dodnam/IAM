@@ -7,6 +7,7 @@ import kr.rsss.parking.iam.domain.global.repository.utils.ColumnCrypto;
 import kr.rsss.parking.iam.domain.global.result.EndResults;
 import kr.rsss.parking.iam.domain.global.result.exception.ResultException;
 import kr.rsss.parking.iam.domain.user.demand.PasswordChangeDemand;
+import kr.rsss.parking.iam.domain.user.dto.UserDto;
 import kr.rsss.parking.iam.domain.user.entity.UserEntity;
 import kr.rsss.parking.iam.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -32,12 +33,12 @@ public class UserService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        var userEntity = userRepository.findByUserId(username)
+        UserDto userDto = userRepository.findByUserId(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 
         return new User(
-                userEntity.getUsername(),
-                userEntity.getPassword(),
+                userDto.username(),
+                userDto.password(),
                 Collections.emptyList()
         );
     }
@@ -57,7 +58,7 @@ public class UserService implements UserDetailsService {
         userCredentialsRepository.changePassword(demand.getUsername(), password, credentials);
     }
 
-    public Optional<UserEntity> findUserByUserId(Integer userId) {
+    public Optional<UserDto> findUserByUserId(Integer userId) {
         return userRepository.findUserByUserId(userId);
     }
 }

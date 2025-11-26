@@ -1,5 +1,6 @@
 package kr.rsss.parking.iam.domain.user.repository;
 
+import kr.rsss.parking.iam.domain.user.dto.UserDto;
 import kr.rsss.parking.iam.domain.user.entity.UserEntity;
 import kr.rsss.parking.iam.jooq.generated.iam.tables.User;
 import lombok.RequiredArgsConstructor;
@@ -17,20 +18,20 @@ public class UserRepositoryImpl implements UserRepository {
     private final DSLContext dsl;
 
     @Override
-    public Optional<UserEntity> findByUserId(String username) {
+    public Optional<UserDto> findByUserId(String username) {
         Condition condition = u.USERNAME.eq(username);
         return dsl
                 .selectFrom(u)
                 .where(condition)
-                .fetchOptionalInto(UserEntity.class);
+                .fetchOptionalInto(UserDto.class);
     }
 
     @Override
-    public Optional<UserEntity> findUserByUserId(Integer userId) {
+    public Optional<UserDto> findUserByUserId(Integer userId) {
         Condition condition = u.USER_ID.eq(userId);
         return dsl
                 .selectFrom(u)
                 .where(condition)
-                .fetchOptionalInto(UserEntity.class);
+                .fetchOptionalInto(UserDto.class);
     }
 }

@@ -18,13 +18,17 @@ public class UserAccessRepositoryImpl implements UserAccessRepository {
 
     private final DSLContext dsl;
     public void saveUserAccess(UserAccessEntity userAccess) {
+        LocalDateTime now = LocalDateTime.now();
         dsl.newRecord(ua)
                 .setAccessToken(userAccess.getAccessToken())
                 .setUserId(userAccess.getUserId())
+                .setUsername(userAccess.getUsername())
                 .setUserIp(userAccess.getUserIp())
-                .setClientId(userAccess.getClientId())
+                .setClientId(userAccess.getClientId() == null ? "MMS" : userAccess.getClientId()) // TODO: 고치기
                 .setAccessIssuedAt(userAccess.getAccessIssuedAt())
                 .setAccessExpiredAt(userAccess.getAccessExpiredAt())
+                .setCreated(now)
+                .setModified(now)
                 .store();
     }
 

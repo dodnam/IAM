@@ -36,20 +36,9 @@ public class UserCredentials extends ChangeAwareEntity implements PasswordMismat
     @NonNull
     private final String salt;
 
-    /**
-     * 현재까지 비밀번호가 틀린 횟수. {@link #isNotMismatched(String)}가 true를 반환한다고 자동으로 증가하지 않는다.
-     */
-    @NonNull
-    private int mismatchingCount;
+    private int passwordFailedAttempts;
 
-    @NonNull
-    private LocalDateTime lastChanged;
-
-    @NonNull
-    private Integer permissionId;
-
-    @NonNull
-    private String permissionName;
+    private LocalDateTime passwordChangedAt;
 
     @NonNull
     private LocalDateTime modified;
@@ -70,12 +59,12 @@ public class UserCredentials extends ChangeAwareEntity implements PasswordMismat
     }
 
     public void increaseMismatchingCount() {
-        mismatchingCount = registerChange("mismatchingCount", mismatchingCount + 1,
-                mismatchingCount);
+        passwordFailedAttempts = registerChange("passwordFailedAttempts", passwordFailedAttempts + 1,
+                passwordFailedAttempts);
     }
 
     public void resetMismatchingCount() {
-        mismatchingCount = registerChange("mismatchingCount", 0, mismatchingCount);
-        lastChanged = registerChange("lastChange", LocalDateTime.now(), lastChanged);
+        passwordFailedAttempts = registerChange("passwordFailedAttempts", 0, passwordFailedAttempts);
+        passwordChangedAt = registerChange("passwordChangedAt", LocalDateTime.now(), passwordChangedAt);
     }
 }

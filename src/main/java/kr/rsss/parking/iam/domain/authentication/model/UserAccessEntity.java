@@ -26,7 +26,6 @@ public class UserAccessEntity {
     @Schema(description = "사용자 아이디", example = "ksks001")
     private String username;
 
-    @NonNull
     @Schema(description = "클라이언트 아이디", example = "MMS")
     private String clientId;
 
