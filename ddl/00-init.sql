@@ -36,6 +36,9 @@ ENGINE=InnoDB
 AUTO_INCREMENT=3
 ;
 
+INSERT INTO `user` (`id`, `user_id`, `username`, `password`, `salt`, `name`, `status`, `password_changed_at`, `password_failed_attempts`, `lock`, `created`, `modified`, `removed`) VALUES ('1', 1, 'zia', '5aaJ3K8pG/Vj6bhfGohqmA==', '1vhFlcxZ', '지아', 'ACTIVE', '2025-11-26 14:26:05', 0, NULL, '2025-11-18 08:54:45', '2025-11-18 08:54:46', 0);
+
+
 DROP TABLE IF EXISTS `user_access`;
 CREATE TABLE IF NOT EXISTS `user_access` (
    `id` BIGINT(20) NOT NULL AUTO_INCREMENT COMMENT 'id',
