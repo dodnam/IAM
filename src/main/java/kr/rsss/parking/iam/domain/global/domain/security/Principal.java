@@ -24,22 +24,17 @@ import java.util.List;
 @Getter
 public class Principal implements UserDetails {
 
-    @NonNull
     private final String token;
 
-    @NonNull
     private final String uid;
 
     @NonNull
     private final Integer userId;
 
-    @NonNull
     private final String id;
 
-    @NonNull
     private final String name;
 
-    private boolean unlimited;
 
     /**
      * 초기화

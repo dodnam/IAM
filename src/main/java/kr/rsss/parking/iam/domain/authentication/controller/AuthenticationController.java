@@ -64,10 +64,9 @@ public class AuthenticationController {
 
 
     @PostMapping("/password")
-    public ResultPayload<?> changePassword(Principal securityPrincipal,
-                                           @RequestHeader("Authorization") String token,
+    public ResultPayload<?> changePassword(@RequestHeader("Authorization") String token,
                                            @RequestBody @Valid PasswordChangeDemand demand) {
-        UserCredentials credentials = authenticationService.findUserCredentialsByUserId(securityPrincipal.getUserId());
+        UserCredentials credentials = authenticationService.findUserCredentialsByUserId(demand.getUserId());
         userService.changePassword(credentials, demand);
 
         authenticationService.logout(token.replace("Bearer ", ""));

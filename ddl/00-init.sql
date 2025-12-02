@@ -59,3 +59,19 @@ COLLATE='utf8mb3_general_ci'
 ENGINE=InnoDB
 ;
 
+CREATE TABLE `app_setting` (
+   `code` VARCHAR(64) NOT NULL COLLATE 'utf8mb3_general_ci',
+   `value` VARCHAR(128) NULL DEFAULT NULL COLLATE 'utf8mb3_general_ci',
+   `description` VARCHAR(255) NOT NULL COLLATE 'utf8mb3_general_ci',
+   `creator_id` CHAR(32) NOT NULL COLLATE 'utf8mb3_general_ci',
+   `created` DATETIME NOT NULL,
+   `modifier_id` CHAR(32) NOT NULL COLLATE 'utf8mb3_general_ci',
+   `modified` DATETIME NOT NULL,
+   PRIMARY KEY (`code`) USING BTREE
+)
+    COLLATE='utf8mb3_general_ci'
+ENGINE=InnoDB
+;
+
+INSERT INTO `app_setting` (`code`, `value`, `description`, `creator_id`, `created`, `modifier_id`, `modified`) VALUES ('ARIA_KEY', '2sMPFQ7hIK34fZoB4vPSHEZqGjDitwuO4Y04gehcUnjnOtQBAuQXMQG2L4yp7oDu', '현재 암호화/복호화 키', '1', '2025-01-09 14:15:47', '1', '2025-01-09 14:15:47');
+INSERT INTO `app_setting` (`code`, `value`, `description`, `creator_id`, `created`, `modifier_id`, `modified`) VALUES ('ARIA_KEY_PREV', '2sMPFQ7hIK34fZoB4vPSHEZqGjDitwuO4Y04gehcUnjnOtQBAuQXMQG2L4yp7oDu', '직전 암호화/복호화 키', '1', '2025-01-09 14:15:47', '1', '2025-01-09 14:15:47');

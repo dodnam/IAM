@@ -33,7 +33,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
             http.authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/sso/login", "/sso/login/**", "/error").permitAll()
+                        .requestMatchers("/sso/login", "/sso/login/**", "/sso/*", "/error").permitAll()
                         .requestMatchers(
                                 "/v3/api-docs/**",  // Swagger API 문서
                                 "/docs.json/**",  // Swagger API 문서

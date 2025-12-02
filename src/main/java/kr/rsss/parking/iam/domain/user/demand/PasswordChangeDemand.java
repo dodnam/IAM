@@ -12,6 +12,9 @@ import lombok.Setter;
 @Schema(description = "비밀번호 변경 요청")
 public class PasswordChangeDemand {
 
+    @NonNull
+    private Integer userId;
+
     @NotBlank
     private String username;
 
