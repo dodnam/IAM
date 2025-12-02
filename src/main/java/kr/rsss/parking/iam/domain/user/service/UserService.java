@@ -2,9 +2,12 @@ package kr.rsss.parking.iam.domain.user.service;
 
 import kr.rsss.parking.iam.domain.authentication.model.UserCredentials;
 import kr.rsss.parking.iam.domain.authentication.repository.UserCredentialsRepository;
+import kr.rsss.parking.iam.domain.user.demand.UserListDemand;
+import kr.rsss.parking.iam.domain.user.entity.UserEntity;
 import kr.rsss.parking.iam.global.domain.utils.Password;
 import kr.rsss.parking.iam.global.repository.utils.ColumnCrypto;
 import kr.rsss.parking.iam.global.result.EndResults;
+import kr.rsss.parking.iam.global.result.data.PageData;
 import kr.rsss.parking.iam.global.result.exception.ResultException;
 import kr.rsss.parking.iam.domain.user.demand.PasswordChangeDemand;
 import kr.rsss.parking.iam.domain.user.dto.UserDto;
@@ -59,5 +62,9 @@ public class UserService implements UserDetailsService {
 
     public Optional<UserDto> findUserByUserId(Integer userId) {
         return userRepository.findUserByUserId(userId);
+    }
+
+    public PageData<UserEntity> listUsers(UserListDemand demand) {
+        return userRepository.listUsers(demand);
     }
 }

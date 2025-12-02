@@ -610,6 +610,22 @@ public final class U {
         return TimeUnit.MILLISECONDS.toMinutes(milliseconds);
     }
 
+    public static boolean bytesToBoolean(Byte b) {
+        return b == null ? Boolean.FALSE : b == U.TRUE;
+    }
+
+    public static Byte booleanToByte(boolean bool) {
+        return bool? U.TRUE : U.FALSE;
+    }
+
+    public static <T extends Enum<T>, D extends Enum<D>> D toJooqEnum(Class<D> jooqEnumClass, T type) {
+        return Enum.valueOf(jooqEnumClass, type.name());
+    }
+
+    public static <T extends Enum<T>, D extends Enum<D>> T toJavaEnum(Class<T> javaEnumClass, D jooqEnum) {
+        return Enum.valueOf(javaEnumClass, jooqEnum.name());
+    }
+
     /* HTTP Request ***********************************************************/
 
     public static final String[] ALLOWED_HTTP_HEADERS = {
