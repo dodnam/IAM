@@ -1,7 +1,7 @@
 package kr.rsss.parking.iam.domain.authentication.repository;
 
 import kr.rsss.parking.iam.domain.authentication.model.UserAccessEntity;
-import kr.rsss.parking.iam.domain.global.commons.U;
+import kr.rsss.parking.iam.global.commons.U;
 import kr.rsss.parking.iam.jooq.generated.iam.tables.UserAccess;
 import kr.rsss.parking.iam.jooq.generated.iam.tables.User;
 import lombok.RequiredArgsConstructor;

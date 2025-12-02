@@ -2,8 +2,8 @@ package kr.rsss.parking.iam.domain.user.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
-import kr.rsss.parking.iam.domain.global.domain.security.PasswordMismatchingCountable;
-import kr.rsss.parking.iam.domain.global.utils.ChangeAwareEntity;
+import kr.rsss.parking.iam.global.domain.security.PasswordMismatchingCountable;
+import kr.rsss.parking.iam.global.utils.ChangeAwareEntity;
 import kr.rsss.parking.iam.domain.user.enums.UserStatus;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;

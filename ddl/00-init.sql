@@ -59,7 +59,8 @@ COLLATE='utf8mb3_general_ci'
 ENGINE=InnoDB
 ;
 
-CREATE TABLE `app_setting` (
+DROP TABLE IF EXISTS `app_setting`;
+CREATE TABLE IF NOT EXISTS `app_setting` (
    `code` VARCHAR(64) NOT NULL COLLATE 'utf8mb3_general_ci',
    `value` VARCHAR(128) NULL DEFAULT NULL COLLATE 'utf8mb3_general_ci',
    `description` VARCHAR(255) NOT NULL COLLATE 'utf8mb3_general_ci',
@@ -73,5 +74,29 @@ CREATE TABLE `app_setting` (
 ENGINE=InnoDB
 ;
 
+-- 2025-12-02
 INSERT INTO `app_setting` (`code`, `value`, `description`, `creator_id`, `created`, `modifier_id`, `modified`) VALUES ('ARIA_KEY', '2sMPFQ7hIK34fZoB4vPSHEZqGjDitwuO4Y04gehcUnjnOtQBAuQXMQG2L4yp7oDu', '현재 암호화/복호화 키', '1', '2025-01-09 14:15:47', '1', '2025-01-09 14:15:47');
 INSERT INTO `app_setting` (`code`, `value`, `description`, `creator_id`, `created`, `modifier_id`, `modified`) VALUES ('ARIA_KEY_PREV', '2sMPFQ7hIK34fZoB4vPSHEZqGjDitwuO4Y04gehcUnjnOtQBAuQXMQG2L4yp7oDu', '직전 암호화/복호화 키', '1', '2025-01-09 14:15:47', '1', '2025-01-09 14:15:47');
+
+-- 2025-12-02 10:30
+ALTER TABLE `user` ADD COLUMN `role` ENUM('SUPER_ADMIN','ADMIN','USER') NOT NULL DEFAULT 'USER' COMMENT '권한' AFTER `name`;
+
+DROP TABLE IF EXISTS `client`;
+CREATE TABLE IF NOT EXISTS `client` (
+  `code` VARCHAR(50) NOT NULL COMMENT '서비스 코드' COLLATE 'utf8mb3_general_ci',
+  `url` VARCHAR(255) NULL DEFAULT NULL COMMENT 'url' COLLATE 'utf8mb3_general_ci',
+  `description` VARCHAR(255) NULL DEFAULT NULL COMMENT '설명' COLLATE 'utf8mb3_general_ci',
+  `created` DATETIME NOT NULL COMMENT '생성 일시',
+  `modified` DATETIME NOT NULL COMMENT '변경 일시',
+  PRIMARY KEY (`code`) USING BTREE
+)
+    COMMENT='내부 서비스'
+COLLATE='utf8mb3_general_ci'
+ENGINE=InnoDB
+;
+
+INSERT INTO `client` (`code`, `url`, `description`, `created`, `modified`) VALUES ('Albatross', 'http://localhost:9200', '알바트로스', '2025-12-02 11:12:19', '2025-12-02 11:12:20');
+INSERT INTO `client` (`code`, `url`, `description`, `created`, `modified`) VALUES ('Condor', 'http://localhost:9000', '콘도르', '2025-12-02 11:12:45', '2025-12-02 11:12:46');
+INSERT INTO `client` (`code`, `url`, `description`, `created`, `modified`) VALUES ('MMS', 'http://localhost:8080', 'MMS', '2025-12-02 11:13:24', '2025-12-02 11:13:24');
+
+ALTER TABLE `user_access` CHANGE COLUMN `client_id` `client_code` VARCHAR(100) NOT NULL COMMENT 'client' COLLATE 'utf8mb3_general_ci' AFTER `username`;

@@ -1,7 +1,7 @@
 package kr.rsss.parking.iam.domain.authentication.setting.model;
 
-import kr.rsss.parking.iam.domain.global.commons.U;
-import kr.rsss.parking.iam.domain.global.utils.tag.ActionTag;
+import kr.rsss.parking.iam.global.commons.U;
+import kr.rsss.parking.iam.global.utils.tag.ActionTag;
 import lombok.*;
 
 /**

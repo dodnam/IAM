@@ -1,7 +1,7 @@
 package kr.rsss.parking.iam.domain.authentication.setting.demand;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import kr.rsss.parking.iam.domain.global.utils.tag.ActionTag;
+import kr.rsss.parking.iam.global.utils.tag.ActionTag;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
