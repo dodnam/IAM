@@ -15,7 +15,7 @@ public class RecordMapping {
                 .id(record.get(u.ID))
                 .username(record.get(u.USERNAME))
                 .name(record.get(u.NAME))
-                .status(UserStatus.valueOf(record.get(u.STATUS).getName()))
+                .status(UserStatus.valueOf(record.get(u.STATUS).toString()))
                 .created(record.get(u.CREATED))
                 .modified(record.get(u.MODIFIED))
                 .removed(U.bytesToBoolean(record.get(u.REMOVED)))

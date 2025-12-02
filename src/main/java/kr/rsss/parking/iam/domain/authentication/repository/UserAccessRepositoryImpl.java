@@ -24,7 +24,7 @@ public class UserAccessRepositoryImpl implements UserAccessRepository {
                 .setUserId(userAccess.getUserId())
                 .setUsername(userAccess.getUsername())
                 .setUserIp(userAccess.getUserIp())
-                .setClientId(userAccess.getClientId() == null ? "MMS" : userAccess.getClientId()) // TODO: 고치기
+                .setClientCode(userAccess.getClientCode() == null ? "MMS" : userAccess.getClientCode()) // TODO: 고치기
                 .setAccessIssuedAt(userAccess.getAccessIssuedAt())
                 .setAccessExpiredAt(userAccess.getAccessExpiredAt())
                 .setCreated(now)

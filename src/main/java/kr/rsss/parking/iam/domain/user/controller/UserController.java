@@ -9,6 +9,7 @@ import kr.rsss.parking.iam.global.result.ResultPayload;
 import kr.rsss.parking.iam.global.result.data.PageData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,6 +21,7 @@ public class UserController {
     private final UserService userService;
 
     // 리스트 조회
+    @GetMapping("")
     public ResultPayload<PageData<UserEntity>> listUsers(@AuthenticationPrincipal Principal principal,
                                                          @Valid UserListDemand demand) {
         PageData<UserEntity> result = userService.listUsers(demand);

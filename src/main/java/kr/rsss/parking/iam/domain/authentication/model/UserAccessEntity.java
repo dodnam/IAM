@@ -27,7 +27,7 @@ public class UserAccessEntity {
     private String username;
 
     @Schema(description = "클라이언트 아이디", example = "MMS")
-    private String clientId;
+    private String clientCode;
 
     @NonNull
     @Schema(description = "접속 아이피", example = "127.0.0.1")
