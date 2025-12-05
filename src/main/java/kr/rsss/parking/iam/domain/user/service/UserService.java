@@ -3,6 +3,7 @@ package kr.rsss.parking.iam.domain.user.service;
 import jakarta.validation.Valid;
 import kr.rsss.parking.iam.domain.authentication.model.UserCredentials;
 import kr.rsss.parking.iam.domain.authentication.repository.UserCredentialsRepository;
+import kr.rsss.parking.iam.domain.user.demand.UserCreateDemand;
 import kr.rsss.parking.iam.domain.user.demand.UserListDemand;
 import kr.rsss.parking.iam.domain.user.entity.UserEntity;
 import kr.rsss.parking.iam.global.domain.utils.Password;
@@ -69,4 +70,6 @@ public class UserService implements UserDetailsService {
         return userRepository.listUsers(demand);
     }
 
+    public UserDto createUser(UserCreateDemand demand) { return userRepository.createUser(demand);
+    }
 }

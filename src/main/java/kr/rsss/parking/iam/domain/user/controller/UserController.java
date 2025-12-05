@@ -1,6 +1,7 @@
 package kr.rsss.parking.iam.domain.user.controller;
 
 import jakarta.validation.Valid;
+import kr.rsss.parking.iam.domain.user.demand.UserCreateDemand;
 import kr.rsss.parking.iam.domain.user.demand.UserListDemand;
 import kr.rsss.parking.iam.domain.user.dto.UserDto;
 import kr.rsss.parking.iam.domain.user.entity.UserEntity;
@@ -39,7 +40,11 @@ public class UserController {
         return ResultPayload.ok(result);
     }
     // 유저 생성
-
+    public ResultPayload<UserDto> createUser(@AuthenticationPrincipal Principal principal,
+                                                        @Valid UserCreateDemand demand) {
+        UserDto result = userService.createUser(demand);
+        return ResultPayload.ok();
+    }
 
     // 유저 수정
 

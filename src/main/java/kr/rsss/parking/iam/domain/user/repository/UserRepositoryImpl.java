@@ -1,29 +1,41 @@
 package kr.rsss.parking.iam.domain.user.repository;
 
+import kr.rsss.parking.iam.domain.user.demand.UserCreateDemand;
 import kr.rsss.parking.iam.domain.user.demand.UserListDemand;
 import kr.rsss.parking.iam.domain.user.dto.UserDto;
 import kr.rsss.parking.iam.domain.user.entity.UserEntity;
 import kr.rsss.parking.iam.global.commons.U;
+import kr.rsss.parking.iam.global.domain.utils.Password;
 import kr.rsss.parking.iam.global.domain.utils.RecordMapping;
+import kr.rsss.parking.iam.global.repository.utils.ColumnCrypto;
 import kr.rsss.parking.iam.global.repository.utils.DataLoader;
 import kr.rsss.parking.iam.global.repository.utils.paging.PageOrder;
+import kr.rsss.parking.iam.global.result.EndResults;
 import kr.rsss.parking.iam.global.result.data.PageData;
+import kr.rsss.parking.iam.global.result.exception.ResultException;
 import kr.rsss.parking.iam.jooq.generated.iam.enums.UserStatus;
 import kr.rsss.parking.iam.jooq.generated.iam.tables.User;
-import lombok.RequiredArgsConstructor;
+import kr.rsss.parking.iam.jooq.generated.iam.tables.records.UserRecord;
 import org.jooq.Condition;
 import org.jooq.DSLContext;
-import org.springframework.stereotype.Repository;
+import org.jooq.impl.DAOImpl;
+import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-@Repository
-@RequiredArgsConstructor
-public class UserRepositoryImpl implements UserRepository {
-
+@Component
+public class UserRepositoryImpl extends DAOImpl<UserRecord, UserEntity, String> implements UserRepository {
+    private final ColumnCrypto cc;
     private static final User u = User.USER;
     private final DSLContext dsl;
+
+    protected UserRepositoryImpl(ColumnCrypto cc, DSLContext dsl) {
+        super(User.USER, UserEntity.class, dsl.configuration());
+        this.cc = cc;
+        this.dsl = dsl;
+    }
 
     @Override
     public Optional<UserDto> findByUserId(String username) {
@@ -75,5 +87,19 @@ public class UserRepositoryImpl implements UserRepository {
         }
 
         return condition;
+    }
+
+    @Override
+    public UserDto createUser(UserCreateDemand demand) {
+        LocalDateTime now = LocalDateTime.now();
+        Password password = Password.of(demand.getPassword(), now, cc.getKey());
+        UserRecord record = ctx().newRecord(u, new UserEntity(demand, password));
+        record.insert();
+        return findUserByUserId(record.getUserId()).orElseThrow(() -> new ResultException(EndResults.NOT_FOUND));
+    }
+
+    @Override
+    public String getId(UserEntity user) {
+        return user.getId();
     }
 }

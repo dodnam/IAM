@@ -2,23 +2,25 @@ package kr.rsss.parking.iam.domain.user.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
+import kr.rsss.parking.iam.domain.user.demand.UserCreateDemand;
 import kr.rsss.parking.iam.global.domain.security.PasswordMismatchingCountable;
+import kr.rsss.parking.iam.global.domain.utils.Password;
+import kr.rsss.parking.iam.global.domain.utils.TokenGenerator;
 import kr.rsss.parking.iam.global.utils.ChangeAwareEntity;
 import kr.rsss.parking.iam.domain.user.enums.UserStatus;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NonNull;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
-@Builder(toBuilder = true)
-@EqualsAndHashCode(callSuper = false)
 @Getter
-@Schema(description = "사용자")
+@Setter(AccessLevel.PRIVATE)
+@RequiredArgsConstructor
+@AllArgsConstructor
+@Builder
 public class UserEntity extends ChangeAwareEntity implements PasswordMismatchingCountable {
 
-    @NonNull
+    public static final String UID_PREFIX = "usr";
+
     @Schema(description = "식별자")
     private String id;
 
@@ -56,4 +58,15 @@ public class UserEntity extends ChangeAwareEntity implements PasswordMismatching
     @JsonIgnore
     private boolean removed;
 
+    public UserEntity(UserCreateDemand demand, Password password) {
+        LocalDateTime now = LocalDateTime.now();
+        this.id = TokenGenerator.uid(UID_PREFIX, now);
+        this.username = demand.getUsername();
+        this.password = password.getEncrypted();
+        this.salt = password.getSalt();
+        this.name = demand.getName();
+        this.status = UserStatus.ACTIVE;
+        this.created = now;
+        this.modified = now;
+    }
 }
