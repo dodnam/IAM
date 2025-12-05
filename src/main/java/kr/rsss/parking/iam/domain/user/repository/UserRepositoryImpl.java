@@ -2,6 +2,7 @@ package kr.rsss.parking.iam.domain.user.repository;
 
 import kr.rsss.parking.iam.domain.user.demand.UserCreateDemand;
 import kr.rsss.parking.iam.domain.user.demand.UserListDemand;
+import kr.rsss.parking.iam.domain.user.demand.UserPatchDemand;
 import kr.rsss.parking.iam.domain.user.dto.UserDto;
 import kr.rsss.parking.iam.domain.user.entity.UserEntity;
 import kr.rsss.parking.iam.global.commons.U;
@@ -38,7 +39,7 @@ public class UserRepositoryImpl extends DAOImpl<UserRecord, UserEntity, String> 
     }
 
     @Override
-    public Optional<UserDto> findByUserId(String username) {
+    public Optional<UserDto> findByUsername(String username) {
         Condition condition = u.USERNAME.eq(username);
         return dsl
                 .selectFrom(u)
@@ -47,8 +48,17 @@ public class UserRepositoryImpl extends DAOImpl<UserRecord, UserEntity, String> 
     }
 
     @Override
-    public Optional<UserDto> findUserByUserId(Integer userId) {
+    public Optional<UserDto> findByUserId(Integer userId) {
         Condition condition = u.USER_ID.eq(userId);
+        return dsl
+                .selectFrom(u)
+                .where(condition)
+                .fetchOptionalInto(UserDto.class);
+    }
+
+    @Override
+    public Optional<UserDto> findUserById(String id) {
+        Condition condition = u.ID.eq(id);
         return dsl
                 .selectFrom(u)
                 .where(condition)
@@ -95,7 +105,18 @@ public class UserRepositoryImpl extends DAOImpl<UserRecord, UserEntity, String> 
         Password password = Password.of(demand.getPassword(), now, cc.getKey());
         UserRecord record = ctx().newRecord(u, new UserEntity(demand, password));
         record.insert();
-        return findUserByUserId(record.getUserId()).orElseThrow(() -> new ResultException(EndResults.NOT_FOUND));
+        return findByUserId(record.getUserId()).orElseThrow(() -> new ResultException(EndResults.NOT_FOUND));
+    }
+
+    @Override
+    public Optional<UserDto> patchUser(UserPatchDemand demand, String id) {
+        UserEntity entity = findById(id);
+        if (entity == null || entity.isRemoved()) {
+            return Optional.empty();
+        }
+        entity.update(demand);
+        update(entity);
+        return findUserById(id);
     }
 
     @Override

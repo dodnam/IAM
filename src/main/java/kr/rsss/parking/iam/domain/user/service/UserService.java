@@ -1,10 +1,10 @@
 package kr.rsss.parking.iam.domain.user.service;
 
-import jakarta.validation.Valid;
 import kr.rsss.parking.iam.domain.authentication.model.UserCredentials;
 import kr.rsss.parking.iam.domain.authentication.repository.UserCredentialsRepository;
 import kr.rsss.parking.iam.domain.user.demand.UserCreateDemand;
 import kr.rsss.parking.iam.domain.user.demand.UserListDemand;
+import kr.rsss.parking.iam.domain.user.demand.UserPatchDemand;
 import kr.rsss.parking.iam.domain.user.entity.UserEntity;
 import kr.rsss.parking.iam.global.domain.utils.Password;
 import kr.rsss.parking.iam.global.repository.utils.ColumnCrypto;
@@ -37,7 +37,7 @@ public class UserService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UserDto userDto = userRepository.findByUserId(username)
+        UserDto userDto = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 
         return new User(
@@ -63,7 +63,7 @@ public class UserService implements UserDetailsService {
     }
 
     public Optional<UserDto> findUserByUserId(Integer userId) {
-        return userRepository.findUserByUserId(userId);
+        return userRepository.findByUserId(userId);
     }
 
     public PageData<UserEntity> listUsers(UserListDemand demand) {
@@ -71,5 +71,13 @@ public class UserService implements UserDetailsService {
     }
 
     public UserDto createUser(UserCreateDemand demand) { return userRepository.createUser(demand);
+    }
+
+    public Optional<UserDto> patchUser(UserPatchDemand demand, String id) {
+        return userRepository.patchUser(demand, id);
+    }
+
+    public Optional<UserDto> findUserById(String id) {
+        return userRepository.findUserById(id);
     }
 }
