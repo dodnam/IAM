@@ -21,6 +21,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
 import java.util.Optional;
@@ -70,9 +71,17 @@ public class UserService implements UserDetailsService {
         return userRepository.listUsers(demand);
     }
 
-    public UserDto createUser(UserCreateDemand demand) { return userRepository.createUser(demand);
+    @Transactional
+    public UserDto createUser(UserCreateDemand demand) {
+        checkDuplicateUsername(demand);
+        return userRepository.createUser(demand);
     }
 
+    private void checkDuplicateUsername(UserCreateDemand demand) {
+        userValidator.checkDuplicateUsername(demand.getUsername());
+    }
+
+    @Transactional
     public Optional<UserDto> patchUser(UserPatchDemand demand, String id) {
         return userRepository.patchUser(demand, id);
     }
@@ -81,6 +90,7 @@ public class UserService implements UserDetailsService {
         return userRepository.findUserById(id);
     }
 
+    @Transactional
     public void deleteUser(String id) {
         userRepository.deleteUserById(id);
     }

@@ -20,6 +20,7 @@ import kr.rsss.parking.iam.jooq.generated.iam.tables.records.UserRecord;
 import org.jooq.Condition;
 import org.jooq.DSLContext;
 import org.jooq.impl.DAOImpl;
+import org.jooq.impl.DSL;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -128,6 +129,13 @@ public class UserRepositoryImpl extends DAOImpl<UserRecord, UserEntity, String> 
         }
         entity.delete();
         update(entity);
+    }
+
+    @Override
+    public boolean isUsernameDuplicated(String username) {
+        return dsl.fetchExists(dsl.selectOne().from(u)
+                .where(DSL.field("BINARY {0}", u.USERNAME).eq(username))
+        );
     }
 
 

@@ -23,4 +23,6 @@ public interface UserRepository {
     Optional<UserDto> findUserById(String id);
 
     void deleteUserById(String id);
+
+    boolean isUsernameDuplicated(String username);
 }

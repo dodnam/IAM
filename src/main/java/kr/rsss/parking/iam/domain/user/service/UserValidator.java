@@ -28,4 +28,12 @@ public class UserValidator {
             throw new ResultException(EndResults.BAD_REQUEST);
         }
     }
+
+    public void checkDuplicateUsername(String username) {
+        if (userRepository.isUsernameDuplicated(username)) {
+            String errorMessage = String.format(EndResults.RESOURCE_CONFLICT_VALUE, username);
+
+            throw new ResultException(EndResults.RESOURCE_CONFLICT, errorMessage);
+        }
+    }
 }
