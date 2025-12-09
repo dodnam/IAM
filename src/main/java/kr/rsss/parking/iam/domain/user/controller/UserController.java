@@ -24,14 +24,13 @@ public class UserController {
 
     private final UserService userService;
 
-    // 리스트 조회
     @GetMapping
     public ResultPayload<PageData<UserEntity>> listUsers(@AuthenticationPrincipal Principal principal,
                                                          @Valid UserListDemand demand) {
         PageData<UserEntity> result = userService.listUsers(demand);
         return ResultPayload.ok(result);
     }
-    // 단건 조회
+
     @GetMapping("/{id}")
     public ResultPayload<UserDto> findUser(@AuthenticationPrincipal Principal principal,
                                                          @PathVariable String id) {
@@ -47,15 +46,18 @@ public class UserController {
         return ResultPayload.created(response, "/api/v1/users/" + result.id(), result);
     }
 
-    // 유저 수정
     @PatchMapping("/{id}")
     public ResultPayload<UserDto> patchUser(@AuthenticationPrincipal Principal principal,
                                             @Valid UserPatchDemand demand,
                                             @PathVariable String id) {
         UserDto result = userService.patchUser(demand, id).orElseThrow(() -> new ResultException(EndResults.ID_NOT_EXISTED));
-        return ResultPayload.updated();
+        return ResultPayload.updated(result);
     }
 
-    // 유저 삭제
-
+    @DeleteMapping("/{id}")
+    public ResultPayload<Object> deleteUser(@AuthenticationPrincipal Principal principal,
+                                             @PathVariable String id) {
+        userService.deleteUser(id);
+        return ResultPayload.deleted();
+    }
 }

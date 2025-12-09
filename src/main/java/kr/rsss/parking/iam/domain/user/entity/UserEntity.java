@@ -83,4 +83,9 @@ public class UserEntity extends ChangeAwareEntity implements PasswordMismatching
         PatchUtils.updateIfValidAndDifferent(() -> this.name, v -> this.name = v, demand.getName());
         this.modified = now;
     }
+
+    public void delete() {
+        this.removed = true;
+        this.modified = LocalDateTime.now();
+    }
 }

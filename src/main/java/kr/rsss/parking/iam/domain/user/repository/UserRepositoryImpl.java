@@ -112,12 +112,24 @@ public class UserRepositoryImpl extends DAOImpl<UserRecord, UserEntity, String> 
     public Optional<UserDto> patchUser(UserPatchDemand demand, String id) {
         UserEntity entity = findById(id);
         if (entity == null || entity.isRemoved()) {
-            return Optional.empty();
+            throw new ResultException(EndResults.USER_NOT_EXISTED);
         }
         entity.update(demand);
         update(entity);
         return findUserById(id);
     }
+
+
+    @Override
+    public void deleteUserById(String id) {
+        UserEntity entity = findById(id);
+        if (entity == null || entity.isRemoved()) {
+            throw new ResultException(EndResults.USER_NOT_EXISTED);
+        }
+        entity.delete();
+        update(entity);
+    }
+
 
     @Override
     public String getId(UserEntity user) {

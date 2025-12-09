@@ -21,4 +21,6 @@ public interface UserRepository {
     Optional<UserDto> patchUser(UserPatchDemand demand, String id);
 
     Optional<UserDto> findUserById(String id);
+
+    void deleteUserById(String id);
 }

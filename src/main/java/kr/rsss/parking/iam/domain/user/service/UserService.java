@@ -80,4 +80,8 @@ public class UserService implements UserDetailsService {
     public Optional<UserDto> findUserById(String id) {
         return userRepository.findUserById(id);
     }
+
+    public void deleteUser(String id) {
+        userRepository.deleteUserById(id);
+    }
 }
