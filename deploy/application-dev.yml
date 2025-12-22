@@ -7,8 +7,8 @@ app:
 
 spring:
   datasource:
-    driver-class-name: org.mariadb.jdbc.Driver
-    url: jdbc:mariadb://127.0.0.1:3306/iam?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&autoReconnectForPools=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/iam?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&autoReconnectForPools=true
     username: iam_agent
     password: iam_certi
     hikari:
@@ -20,7 +20,7 @@ spring:
     hibernate:
       ddl-auto: none
   jooq:
-    sql-dialect: mariadb
+    sql-dialect: mysql
   main:
     allow-bean-definition-overriding: true
 

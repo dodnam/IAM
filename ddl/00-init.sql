@@ -100,3 +100,14 @@ INSERT INTO `client` (`code`, `url`, `description`, `created`, `modified`) VALUE
 INSERT INTO `client` (`code`, `url`, `description`, `created`, `modified`) VALUES ('MMS', 'http://localhost:8080', 'MMS', '2025-12-02 11:13:24', '2025-12-02 11:13:24');
 
 ALTER TABLE `user_access` CHANGE COLUMN `client_id` `client_code` VARCHAR(100) NOT NULL COMMENT 'client' COLLATE 'utf8mb3_general_ci' AFTER `username`;
+
+CREATE TABLE api_access_log (
+    id            INT AUTO_INCREMENT PRIMARY KEY comment '식별자',
+    user_id       INT NULL comment '유저 식별자',
+    method        VARCHAR(10) NOT NULL comment '메소드',
+    uri           VARCHAR(255) NOT NULL comment 'uri',
+    status        INT NOT NULL comment '상태',
+    ip            VARCHAR(45) comment 'ip',
+    elapsed_ms    BIGINT comment '응답시간',
+    created    DATETIME NOT NULL comment '생성일시'
+);

@@ -27,6 +27,9 @@ public class UserEntity extends ChangeAwareEntity implements PasswordMismatching
     @Schema(description = "식별자")
     private String id;
 
+    @Schema(description = "식별자")
+    private Integer userId;
+
     @Schema(description = "사용자 아이디")
     private String username;
 

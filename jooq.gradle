@@ -17,7 +17,7 @@ dependencies {
     jooqGenerator 'org.jooq:jooq'
 //    jooqGenerator 'org.jooq:jooq-meta'
     jooqGenerator 'org.jooq:jooq-codegen'
-    jooqGenerator 'org.mariadb.jdbc:mariadb-java-client'
+    jooqGenerator "mysql:mysql-connector-java:8.0.33"
 }
 
 import org.yaml.snakeyaml.Yaml
@@ -47,7 +47,7 @@ def getDbConfig() {
     if (envDbUrl && envDbUser && envDbPassword && envDbSchema) {
         println "Using environment variables for JOOQ configuration"
         return [
-                driver: 'org.mariadb.jdbc.Driver',
+                driver: 'com.mysql.cj.jdbc.Driver',
                 url: envDbUrl,
                 username: envDbUser,
                 password: envDbPassword,
@@ -148,7 +148,7 @@ jooq {
                     strategy.name = 'org.jooq.codegen.DefaultGeneratorStrategy'
 
                     database {
-                        name = 'org.jooq.meta.mariadb.MariaDBDatabase'
+                        name = 'org.jooq.meta.mysql.MySQLDatabase'
                         inputSchema = dbConfig.schema
                     }
 
