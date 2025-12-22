@@ -10,7 +10,7 @@ import kr.rsss.parking.iam.global.result.data.PageData;
 import java.util.Optional;
 
 public interface UserRepository {
-    Optional<UserDto> findByUsername(String username);
+    Optional<UserEntity> findByUsername(String username);
 
     Optional<UserDto> findByUserId(Integer userId);
 

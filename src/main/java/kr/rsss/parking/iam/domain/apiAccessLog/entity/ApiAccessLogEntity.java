@@ -15,7 +15,6 @@ public class ApiAccessLogEntity {
     @Schema(description = "식별자")
     private String id;
 
-    @NotNull
     @Schema(description = "유저 식별자")
     private Integer userId;
 

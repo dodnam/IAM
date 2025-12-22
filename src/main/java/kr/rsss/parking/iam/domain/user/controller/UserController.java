@@ -43,7 +43,7 @@ public class UserController {
                                              HttpServletResponse response,
                                             @Valid UserCreateDemand demand) {
         UserDto result = userService.createUser(demand);
-        return ResultPayload.created(response, "/api/v1/users/" + result.id(), result);
+        return ResultPayload.created(response, "/api/v1/users/" + result.getId(), result);
     }
 
     @PatchMapping("/{id}")

@@ -1,21 +1,26 @@
 package kr.rsss.parking.iam.domain.user.dto;
 
 import kr.rsss.parking.iam.domain.user.enums.UserStatus;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-public record UserDto(
-        String id,
-        String userId,
-        String username,
-        String password,
-        String salt,
-        String name,
-        UserStatus status,
-        LocalDateTime passwordChangedAt,
-        int passwordFailedAttempts,
-        LocalDateTime lock,
-        LocalDateTime created,
-        LocalDateTime modified,
-        boolean removed
-) {}
+@Data
+@NoArgsConstructor
+public class UserDto {
+    private String id;
+    private String userId;
+    private String username;
+    private String password;
+    private String salt;
+    private String name;
+    private UserStatus status;
+    private LocalDateTime passwordChangedAt;
+    private int passwordFailedAttempts;
+    private LocalDateTime lock;
+    private LocalDateTime created;
+    private LocalDateTime modified;
+    private boolean removed;
+}

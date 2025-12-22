@@ -40,12 +40,12 @@ public class UserRepositoryImpl extends DAOImpl<UserRecord, UserEntity, String> 
     }
 
     @Override
-    public Optional<UserDto> findByUsername(String username) {
+    public Optional<UserEntity> findByUsername(String username) {
         Condition condition = u.USERNAME.eq(username);
         return dsl
                 .selectFrom(u)
                 .where(condition)
-                .fetchOptionalInto(UserDto.class);
+                .fetchOptionalInto(UserEntity.class);
     }
 
     @Override

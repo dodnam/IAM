@@ -4,7 +4,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.rsss.parking.iam.domain.apiAccessLog.entity.ApiAccessLogEntity;
 import kr.rsss.parking.iam.domain.apiAccessLog.service.ApiAccessLogService;
+import kr.rsss.parking.iam.domain.user.dto.CustomUserDetails;
 import kr.rsss.parking.iam.domain.user.entity.UserEntity;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -21,7 +23,7 @@ public class ApiAccessLogInterceptor implements HandlerInterceptor {
 
 
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
+    public boolean preHandle(HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull Object handler) {
         request.setAttribute("startTime", System.currentTimeMillis());
         return true;
     }
@@ -54,9 +56,13 @@ public class ApiAccessLogInterceptor implements HandlerInterceptor {
 
     private Integer getUserId() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth == null || !auth.isAuthenticated()) {
+
+        if (!(auth != null
+                && auth.isAuthenticated()
+                && auth.getPrincipal() instanceof CustomUserDetails user)) {
             return null;
         }
-        return ((UserEntity)auth.getPrincipal()).getUserId();
+
+        return user.getUserId();
     }
 }

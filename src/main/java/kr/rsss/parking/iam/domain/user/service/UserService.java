@@ -5,6 +5,7 @@ import kr.rsss.parking.iam.domain.authentication.repository.UserCredentialsRepos
 import kr.rsss.parking.iam.domain.user.demand.UserCreateDemand;
 import kr.rsss.parking.iam.domain.user.demand.UserListDemand;
 import kr.rsss.parking.iam.domain.user.demand.UserPatchDemand;
+import kr.rsss.parking.iam.domain.user.dto.CustomUserDetails;
 import kr.rsss.parking.iam.domain.user.entity.UserEntity;
 import kr.rsss.parking.iam.global.domain.utils.Password;
 import kr.rsss.parking.iam.global.repository.utils.ColumnCrypto;
@@ -16,6 +17,7 @@ import kr.rsss.parking.iam.domain.user.dto.UserDto;
 import kr.rsss.parking.iam.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -24,6 +26,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -38,13 +41,14 @@ public class UserService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UserDto userDto = userRepository.findByUsername(username)
+        UserEntity user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 
-        return new User(
-                userDto.username(),
-                userDto.password(),
-                Collections.emptyList()
+        return new CustomUserDetails(
+                user.getUserId(),
+                user.getUsername(),
+                user.getPassword(),
+                List.of(new SimpleGrantedAuthority(user.getRole().name()))
         );
     }
 
