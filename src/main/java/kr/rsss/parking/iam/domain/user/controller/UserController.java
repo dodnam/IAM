@@ -41,7 +41,7 @@ public class UserController {
     @PostMapping
     public ResultPayload<UserDto> createUser(@AuthenticationPrincipal Principal principal,
                                              HttpServletResponse response,
-                                            @Valid UserCreateDemand demand) {
+                                            @RequestBody @Valid UserCreateDemand demand) {
         UserDto result = userService.createUser(demand);
         return ResultPayload.created(response, "/api/v1/users/" + result.getId(), result);
     }

@@ -29,7 +29,7 @@ public class ApiAccessLogInterceptor implements HandlerInterceptor {
     }
 
     @Override
-    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex)
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, @NonNull Object handler, Exception ex)
     {
         long elapsed = System.currentTimeMillis() - (long) request.getAttribute("startTime");
 
