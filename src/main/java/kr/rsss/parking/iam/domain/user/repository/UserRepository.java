@@ -18,9 +18,9 @@ public interface UserRepository {
 
     UserDto createUser(UserCreateDemand demand);
 
-    Optional<UserDto> patchUser(UserPatchDemand demand, String id);
+    Optional<UserEntity> patchUser(UserPatchDemand demand, String id);
 
-    Optional<UserDto> findUserById(String id);
+    Optional<UserEntity> findUserById(String id);
 
     void deleteUserById(String id);
 

@@ -32,9 +32,9 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResultPayload<UserDto> findUser(@AuthenticationPrincipal Principal principal,
+    public ResultPayload<UserEntity> findUser(@AuthenticationPrincipal Principal principal,
                                                          @PathVariable String id) {
-        UserDto result = userService.findUserById(id).orElseThrow(() -> new ResultException(EndResults.ID_NOT_EXISTED));
+        UserEntity result = userService.findUserById(id).orElseThrow(() -> new ResultException(EndResults.ID_NOT_EXISTED));
         return ResultPayload.ok(result);
     }
 
@@ -47,10 +47,10 @@ public class UserController {
     }
 
     @PatchMapping("/{id}")
-    public ResultPayload<UserDto> patchUser(@AuthenticationPrincipal Principal principal,
-                                            @Valid UserPatchDemand demand,
+    public ResultPayload<UserEntity> patchUser(@AuthenticationPrincipal Principal principal,
+                                            @RequestBody @Valid UserPatchDemand demand,
                                             @PathVariable String id) {
-        UserDto result = userService.patchUser(demand, id).orElseThrow(() -> new ResultException(EndResults.ID_NOT_EXISTED));
+        UserEntity result = userService.patchUser(demand, id).orElseThrow(() -> new ResultException(EndResults.ID_NOT_EXISTED));
         return ResultPayload.updated(result);
     }
 

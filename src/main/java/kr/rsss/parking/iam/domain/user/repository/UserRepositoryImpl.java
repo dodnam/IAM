@@ -58,12 +58,12 @@ public class UserRepositoryImpl extends DAOImpl<UserRecord, UserEntity, String> 
     }
 
     @Override
-    public Optional<UserDto> findUserById(String id) {
+    public Optional<UserEntity> findUserById(String id) {
         Condition condition = u.ID.eq(id);
         return dsl
                 .selectFrom(u)
                 .where(condition)
-                .fetchOptionalInto(UserDto.class);
+                .fetchOptionalInto(UserEntity.class);
     }
 
     @Override
@@ -110,14 +110,14 @@ public class UserRepositoryImpl extends DAOImpl<UserRecord, UserEntity, String> 
     }
 
     @Override
-    public Optional<UserDto> patchUser(UserPatchDemand demand, String id) {
+    public Optional<UserEntity> patchUser(UserPatchDemand demand, String id) {
         UserEntity entity = findById(id);
         if (entity == null || entity.isRemoved()) {
             throw new ResultException(EndResults.USER_NOT_EXISTED);
         }
         entity.update(demand);
         update(entity);
-        return findUserById(id);
+        return findUserById(entity.getId());
     }
 
 

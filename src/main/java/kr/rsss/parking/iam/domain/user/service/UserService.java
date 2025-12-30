@@ -86,11 +86,11 @@ public class UserService implements UserDetailsService {
     }
 
     @Transactional
-    public Optional<UserDto> patchUser(UserPatchDemand demand, String id) {
+    public Optional<UserEntity> patchUser(UserPatchDemand demand, String id) {
         return userRepository.patchUser(demand, id);
     }
 
-    public Optional<UserDto> findUserById(String id) {
+    public Optional<UserEntity> findUserById(String id) {
         return userRepository.findUserById(id);
     }
 
